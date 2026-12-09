@@ -92,7 +92,7 @@
                   >
                     <ul
                       :id="dropdownId(item.href)"
-                      class="w-[min(28rem,calc(100vw-2rem))] rounded-lg bg-white py-2 shadow-lg ring-1 ring-black/10"
+                      class="w-max max-w-[calc(100vw-2rem)] rounded-lg bg-white py-2 shadow-lg ring-1 ring-black/10"
                       role="menu"
                       :aria-label="menuPanelLabel(item)"
                     >
@@ -100,7 +100,7 @@
                         <router-link
                           :to="child.href"
                           role="menuitem"
-                          class="block px-4 py-2.5 text-sm font-medium leading-snug text-[#005674] whitespace-normal hover:bg-[#005674]/10 hover:text-[#003C5F] focus-visible:bg-[#005674]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#005674] transition-colors"
+                          class="block px-4 py-2.5 text-sm font-medium leading-snug text-[#005674] whitespace-nowrap hover:bg-[#005674]/10 hover:text-[#003C5F] focus-visible:bg-[#005674]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#005674] transition-colors"
                           :class="{ 'bg-[#005674]/10 text-[#003C5F]': isActive(child.href) }"
                           @click="closeDropdown(item.href)"
                         >
@@ -358,6 +358,7 @@ const menuItems = computed(() => {
     if (isResearchMenuItem(item)) {
       return {
         ...item,
+        name: t('header.researchMenu.label'),
         children: researchChildren.value,
       };
     }

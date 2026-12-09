@@ -14,6 +14,7 @@
       <Footer />
     </div>
     <AccessibilityMenu />
+    <WhatsAppButton />
   </div>
 </template>
 
@@ -24,6 +25,7 @@ import Footer from './Footer.vue'
 import Breadcrumbs from './Breadcrumbs.vue'
 import BackToTop from './BackToTop.vue'
 import AccessibilityMenu from './AccessibilityMenu.vue'
+import WhatsAppButton from './WhatsAppButton.vue'
 import { bindAccessibilityContent, initAccessibility } from '../../composables/useAccessibility'
 
 const contentRef = ref(null)

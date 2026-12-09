@@ -205,6 +205,9 @@ return [
                 ['title' => 'Política del Sistema Integrado de Gestión', 'description' => 'Lineamientos de calidad y gestión institucional.', 'icon' => '📋', 'url' => 'https://idcbis.org.co/documentos/entidad/'],
                 ['title' => 'Política de Administración de Riesgo', 'description' => 'Gestión integral de riesgos institucionales.', 'icon' => '⚠️', 'url' => 'https://idcbis.org.co/documentos/entidad/'],
                 ['title' => 'Política de Gestión del Conocimiento', 'description' => 'Apropiación y difusión del conocimiento científico.', 'icon' => '📚', 'url' => 'https://idcbis.org.co/documentos/entidad/Politica_de_Gestion_del_Conocimiento_2023.pdf'],
+                ['title' => 'Términos y condiciones', 'description' => 'Condiciones de uso del sitio web institucional.', 'icon' => '📝', 'url' => '/documentos/pdf/Términos_y_condiciones.pdf'],
+                ['title' => 'Política de privacidad y tratamiento de datos personales', 'description' => 'Protección, recolección y tratamiento de los datos personales.', 'icon' => '⚖️', 'url' => '/documentos/TI/politica_proteccion_de_datos.pdf'],
+                ['title' => 'Política de derechos de autor y/o autorización de uso sobre los contenidos', 'description' => 'Propiedad intelectual y autorización de uso de los contenidos del sitio.', 'icon' => '📑', 'url' => '/documentos/pdf/Términos_y_condiciones.pdf'],
             ],
         ],
         [

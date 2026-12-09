@@ -30,7 +30,7 @@ export const HOME_SERVICES = [
   {
     id: 'card_donantes',
     titleKey: 'header.servicesMenu.donors',
-    title: 'Registro Nacional de Donantes de Células Progenitoras Hematopoyéticas - Darcelulas',
+    title: 'Registro nacional de donantes de CPH - Darcelulas',
     href: '/darcelulas',
   },
   {

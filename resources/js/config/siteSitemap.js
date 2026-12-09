@@ -31,11 +31,25 @@ export const SITE_SITEMAP = [
     ],
   },
   {
-    title: 'Investigación IDCBIS',
+    title: 'Investigación y Formación',
     slug: 'investigacion',
     icon: '🔬',
-    description: 'Ciencia, innovación y publicaciones',
+    description: 'Ciencia, innovación, formación y alianzas',
     children: [
+      { title: 'IDCBIS como actor CTeI', slug: 'idcbis-como-actor-ctei' },
+      { title: 'GIMTTyC', slug: 'gimttyc' },
+      {
+        title: 'Líneas de investigación',
+        slug: 'lineas-de-investigacion',
+        children: [
+          { title: 'Innovación biofarmacéutica', slug: 'innovacion-biofarmaceutica' },
+          { title: 'Innovación en tejidos humanos', slug: 'innovacion-en-tejidos-humanos' },
+          { title: 'Investigación clínica y asuntos regulatorios', slug: 'investigacion-clinica-asuntos-regulatorios' },
+        ],
+      },
+      { title: 'Formación y entrenamiento', slug: 'formacion-y-entrenamiento' },
+      { title: 'Consultorías', slug: 'consultorias' },
+      { title: 'Alianzas y transferencia tecnológica', slug: 'alianzas-y-transferencia-tecnologica' },
       { title: 'Investigación Científica', slug: 'investigacion-cientifica' },
       {
         title: 'Unidad de Terapias Avanzadas',
@@ -190,6 +204,10 @@ export const PUBLISHED_SITEMAP_SLUGS = new Set([
   'omimed',
   // Investigación
   'investigacion',
+  'lineas-de-investigacion',
+  'innovacion-biofarmaceutica',
+  'innovacion-en-tejidos-humanos',
+  'investigacion-clinica-asuntos-regulatorios',
   'banco-publico-sangre-cordon-umbilical',
   'investigacion-terapias-avanzadas',
   'investigacion-neurociencias',

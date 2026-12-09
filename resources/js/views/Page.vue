@@ -27,6 +27,14 @@
       </div>
     </div>
 
+    <div
+      v-else-if="pendingMenuPage"
+      class="max-w-7xl mx-auto px-4 py-12"
+    >
+      <h1 class="text-3xl font-bold text-gray-900 mb-6">{{ pendingMenuPage.title }}</h1>
+      <p class="text-gray-600">{{ t('common.underConstruction') }}</p>
+    </div>
+
     <div v-else class="max-w-7xl mx-auto px-4 py-12 text-center">
       <h1 class="text-2xl font-bold text-gray-900 mb-4">{{ t('common.pageNotFound') }}</h1>
       <p class="text-gray-600">{{ t('common.pageNotFoundHint') }}</p>
@@ -43,6 +51,7 @@ import { useRoute } from 'vue-router';
 import { useCmsStore } from '../stores/cms';
 import { scrollToTop } from '../utils/scrollToTop';
 import { useI18n } from '../i18n';
+import { RESEARCH_MENU } from '../config/researchMenu';
 import { localizePage } from '../utils/localizeContent';
 import { applyDocumentMeta } from '../composables/useDocumentMeta';
 import MainLayout from '../components/layout/MainLayout.vue';
@@ -136,6 +145,13 @@ const hasSections = computed(() => {
 
 const hasElementContent = computed(() => pageContent.value.length > 0);
 
+const pendingMenuPage = computed(() => {
+  const slug = String(route.params.slug || '');
+  const item = RESEARCH_MENU.find((entry) => entry.href === `/${slug}`);
+  if (!item) return null;
+  return { title: t(item.titleKey), path: item.href };
+});
+
 const pageTheme = computed(() => {
   const slug = displayPage.value?.slug || ''
   if (slug === 'banco-de-sangre' || slug === 'darcelulas') return 'bds'
@@ -159,10 +175,11 @@ const loadPage = async () => {
   } catch (error) {
     if (requestId !== loadRequest) return;
     page.value = null;
+    const pending = RESEARCH_MENU.find((entry) => entry.href === `/${slug}`);
     applyDocumentMeta({
-      title: t('common.pageNotFound'),
-      description: t('common.pageNotFoundHint'),
-      fallbackPath: '/',
+      title: pending ? t(pending.titleKey) : t('common.pageNotFound'),
+      description: pending ? t('common.underConstruction') : t('common.pageNotFoundHint'),
+      fallbackPath: pending ? `/${slug}` : '/',
     });
   } finally {
     if (requestId !== loadRequest) return;

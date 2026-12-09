@@ -1,1 +1,0 @@
-import{W as l,e as t}from"./app-DjIDKqbV.js";const u=l("ui",()=>{const s=t(null);return{flash:s,setFlash:(e,a="success")=>{s.value={message:e,type:a,id:Date.now()}},clearFlash:()=>{s.value=null}}});export{u};
