@@ -1,55 +1,20 @@
 <?php
 
+require_once __DIR__.'/investigacion-linea-bloques.php';
+
 /**
  * /innovacion-biofarmaceutica
- * Presentación de la línea. El detalle de proyectos se completará después.
+ * Misma estructura de las líneas de investigación.
  */
 
-return [
-    [
-        'id' => 'ibf_hero',
-        'type' => 'hero',
-        'color' => '#ffffff',
-        'title' => 'Innovación biofarmacéutica',
-        'content' => '',
-        'subtitle' => 'Línea de investigación del IDCBIS',
-        'fullBleed' => true,
-        'minHeight' => '280px',
-        'padding' => '4.5rem 1.5rem 3.5rem',
-        'textAlign' => 'center',
-        'blockLabel' => 'Encabezado',
-        'borderRadius' => '1px',
-        'backgroundColor' => 'linear-gradient(135deg, #0b4f6c 0%, #005674 55%, #008996 100%)',
-        'backgroundImage' => '',
-    ],
-    [
-        'id' => 'ibf_intro',
-        'gap' => '16px',
-        'type' => 'container',
-        'border' => 'none',
-        'display' => 'flex',
-        'padding' => '4.5rem 2rem',
-        'children' => [
-            [
-                'id' => 'ibf_h',
-                'type' => 'heading',
-                'level' => 'h2',
-                'content' => 'Productos biofarmacéuticos y biodispositivos',
-                'variant' => 'section',
-            ],
-            [
-                'id' => 'ibf_p',
-                'type' => 'text',
-                'color' => '#334155',
-                'content' => 'Esta línea desarrolla productos biofarmacéuticos y biodispositivos con aplicación en salud. El detalle de los proyectos se publicará en esta página.',
-                'fontSize' => '1.125rem',
-                'textAlign' => 'center',
-            ],
-        ],
-        'maxWidth' => '900px',
-        'fullBleed' => true,
-        'sectionBoxed' => true,
-        'flexDirection' => 'column',
-        'backgroundColor' => '#ffffff',
-    ],
-];
+$imagen = '/img/Servicios%20Home/TE-AV-1200x800.png';
+
+return investigacionLineaPagina([
+    'prefix' => 'ibf',
+    'title' => 'Innovación biofarmacéutica',
+    'heroDescription' => 'Línea de investigación del IDCBIS. Productos biofarmacéuticos y biodispositivos con aplicación en salud.',
+    'image' => $imagen,
+    'infoImage' => $imagen,
+    'infoImageAlt' => 'Objetivos de un microscopio de laboratorio.',
+    'infoContent' => "Esta línea desarrolla productos biofarmacéuticos y biodispositivos con aplicación en salud.\n\nEl trabajo articula el diseño, la evaluación y el avance de estos desarrollos para su uso potencial en el sistema de salud. El detalle de integrantes, proyectos, publicaciones y tesis se organiza en las secciones siguientes.",
+]);

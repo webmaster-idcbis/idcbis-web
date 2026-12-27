@@ -6,8 +6,8 @@ export const HOME_SERVICES = [
   {
     id: 'card_sangre',
     titleKey: 'header.servicesMenu.blood',
-    title: 'Donar sangre',
-    href: '/banco-de-sangre',
+    title: 'Banco Distrital de Sangre',
+    href: '/servicios/banco-de-sangre',
   },
   {
     id: 'card_tejidos',

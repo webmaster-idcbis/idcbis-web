@@ -15,6 +15,7 @@
     </div>
     <AccessibilityMenu />
     <WhatsAppButton />
+    <ResearchRequestModal />
   </div>
 </template>
 
@@ -26,6 +27,7 @@ import Breadcrumbs from './Breadcrumbs.vue'
 import BackToTop from './BackToTop.vue'
 import AccessibilityMenu from './AccessibilityMenu.vue'
 import WhatsAppButton from './WhatsAppButton.vue'
+import ResearchRequestModal from '../research/ResearchRequestModal.vue'
 import { bindAccessibilityContent, initAccessibility } from '../../composables/useAccessibility'
 
 const contentRef = ref(null)
@@ -46,7 +48,7 @@ onMounted(() => {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
-.layout-main:not(:has(.qs-hero)):not(:has(.docs-hero)):not(:has(.news-article__hero)):not(:has(.search-page__hero)):not(:has(.sitemap__hero)):not(:has(.hero-block)):not(:has(.idcbis-hero)):not(:has(.hero-slider-section)):not(:has(.carousel-element--hero-full)):not(:has(.donate-hub)) :deep(.breadcrumbs) {
+.layout-main:not(:has(.qs-hero)):not(:has(.docs-hero)):not(:has(.news-article__hero)):not(:has(.search-page__hero)):not(:has(.sitemap__hero)):not(:has(.hero-block)):not(:has(.idcbis-hero)):not(:has(.hero-slider-section)):not(:has(.carousel-element--hero-full)):not(:has(.donate-hub)):not(:has(.research-hero)) :deep(.breadcrumbs) {
   color: #005674;
   text-shadow: none;
 }

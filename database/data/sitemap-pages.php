@@ -16,7 +16,7 @@ return [
     ['slug' => 'servicios-institucionales', 'title' => 'Servicios Institucionales'],
     ['slug' => 'investigacion', 'title' => 'Investigación IDCBIS', 'skip_if_exists' => true],
     ['slug' => 'idcbis-como-actor-ctei', 'title' => 'IDCBIS como actor CTeI'],
-    ['slug' => 'gimttyc', 'title' => 'GIMTTyC'],
+    ['slug' => 'gimttyc', 'title' => 'Grupo de Investigación en Medicina Transfusional, Tisular y Celular (GIMTTyC)'],
     ['slug' => 'lineas-de-investigacion', 'title' => 'Líneas de investigación', 'skip_if_exists' => true],
     ['slug' => 'innovacion-biofarmaceutica', 'title' => 'Innovación biofarmacéutica', 'skip_if_exists' => true],
     ['slug' => 'innovacion-en-tejidos-humanos', 'title' => 'Innovación en tejidos humanos', 'skip_if_exists' => true],

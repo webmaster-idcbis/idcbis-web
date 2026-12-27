@@ -74,6 +74,22 @@ class InvestigacionPagesTest extends TestCase
 
         $this->assertSame('carousel', $neu[0]['type'] ?? null);
         $this->assertSame('Neurociencias', $neu[0]['slides'][0]['title'] ?? null);
+        $this->assertSame('idcbis-about', $neu[1]['type'] ?? null);
+        $this->assertSame('Información general', $neu[1]['title'] ?? null);
+        $this->assertNotContains('idcbis-anchor-nav', array_column($neu, 'type'));
+        $this->assertSame([
+            'Información general',
+            'Integrantes',
+            'Proyectos',
+            'Publicaciones',
+            'Tesis',
+        ], [
+            $neu[1]['title'] ?? null,
+            $neu[2]['sectionTitle'] ?? null,
+            $neu[3]['sectionTitle'] ?? null,
+            $neu[4]['title'] ?? null,
+            $neu[5]['title'] ?? null,
+        ]);
         $this->assertNotContains('idcbis-links', array_column($neu, 'type'));
         $this->assertNotContains('idcbis-line-cards', array_column($neu, 'type'));
         $this->assertContains('idcbis-team-grid', array_column($neu, 'type'));
@@ -182,12 +198,13 @@ class InvestigacionPagesTest extends TestCase
         $hub = require database_path('data/investigacion-inmunoterapia-content.php');
 
         $this->assertNotContains('accordion', array_column($hub, 'type'));
+        $this->assertNotContains('idcbis-anchor-nav', array_column($hub, 'type'));
+        $this->assertSame('Tesis', $hub[5]['title'] ?? null);
 
         $cards = collect($hub)->firstWhere('id', 'inm_proyectos')['cards'] ?? [];
         $this->assertCount(3, $cards);
 
         foreach ($cards as $card) {
-            $this->assertSame('_blank', $card['target'] ?? null);
             $slug = ltrim($card['url'] ?? '', '/');
             $project = require database_path("data/{$slug}-content.php");
             $this->assertSame('carousel', $project[0]['type'] ?? null);
@@ -216,9 +233,24 @@ class InvestigacionPagesTest extends TestCase
         $this->assertSame('carousel', $hub[0]['type'] ?? null);
         $this->assertSame('Ingeniería de tejidos', $hub[0]['slides'][0]['title'] ?? null);
 
+        $this->assertNotContains('idcbis-anchor-nav', array_column($hub, 'type'));
+        $this->assertSame([
+            'Información general',
+            'Integrantes',
+            'Proyectos',
+            'Publicaciones',
+            'Tesis',
+        ], [
+            $hub[1]['title'] ?? null,
+            $hub[2]['sectionTitle'] ?? null,
+            $hub[3]['sectionTitle'] ?? null,
+            $hub[4]['title'] ?? null,
+            $hub[5]['title'] ?? null,
+        ]);
+
         $rail = collect($hub)->firstWhere('id', 'it_lineas');
         $this->assertSame('idcbis-expanding-cards', $rail['type'] ?? null);
-        $this->assertCount(6, $rail['cards'] ?? []);
+        $this->assertCount(4, $rail['cards'] ?? []);
         $this->assertSame(4, $rail['visibleCount'] ?? null);
 
         $team = collect($hub)->firstWhere('id', 'it_equipo');

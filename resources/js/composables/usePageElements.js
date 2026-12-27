@@ -45,6 +45,10 @@ import IdcbisNewsCarouselElement from '../components/elements/idcbis/IdcbisNewsC
 import IdcbisNewsPressElement from '../components/elements/idcbis/IdcbisNewsPressElement.vue'
 import IdcbisTissueCatalogElement from '../components/elements/idcbis/IdcbisTissueCatalogElement.vue'
 import IdcbisDonationsHubElement from '../components/elements/idcbis/IdcbisDonationsHubElement.vue'
+import IdcbisResearchCteiElement from '../components/elements/idcbis/IdcbisResearchCteiElement.vue'
+import IdcbisResearchGimttycElement from '../components/elements/idcbis/IdcbisResearchGimttycElement.vue'
+import IdcbisResearchConsultoriasElement from '../components/elements/idcbis/IdcbisResearchConsultoriasElement.vue'
+import IdcbisResearchAlianzasElement from '../components/elements/idcbis/IdcbisResearchAlianzasElement.vue'
 import StatsGridElement from '../components/elements/StatsGridElement.vue'
 import ProcessTimelineElement from '../components/elements/ProcessTimelineElement.vue'
 import AccordionElement from '../components/elements/AccordionElement.vue'
@@ -99,6 +103,10 @@ const elementComponents = {
   'idcbis-news-press': markRaw(IdcbisNewsPressElement),
   'idcbis-tissue-catalog': markRaw(IdcbisTissueCatalogElement),
   'idcbis-donations-hub': markRaw(IdcbisDonationsHubElement),
+  'idcbis-research-ctei': markRaw(IdcbisResearchCteiElement),
+  'idcbis-research-gimttyc': markRaw(IdcbisResearchGimttycElement),
+  'idcbis-research-consultorias': markRaw(IdcbisResearchConsultoriasElement),
+  'idcbis-research-alianzas': markRaw(IdcbisResearchAlianzasElement),
   'stats-grid': markRaw(StatsGridElement),
   'process-timeline': markRaw(ProcessTimelineElement),
   accordion: markRaw(AccordionElement),
@@ -134,6 +142,10 @@ const IDCBIS_BLOCK_TYPES = [
   'idcbis-news-press',
   'idcbis-tissue-catalog',
   'idcbis-donations-hub',
+  'idcbis-research-ctei',
+  'idcbis-research-gimttyc',
+  'idcbis-research-consultorias',
+  'idcbis-research-alianzas',
 ]
 
 export function usePageElements() {

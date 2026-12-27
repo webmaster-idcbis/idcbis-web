@@ -13,26 +13,36 @@ class BancoPublicoSangreCordonUmbilicalPageTest extends TestCase
     use RefreshDatabase;
 
     /** @test */
-    public function cordon_page_speaks_to_each_audience_and_leads_with_results(): void
+    public function cordon_page_follows_the_research_line_structure(): void
     {
         $content = require database_path('data/banco-publico-sangre-cordon-umbilical-content.php');
         $encoded = json_encode($content, JSON_UNESCAPED_UNICODE);
 
         $this->assertIsArray($content);
         $this->assertSame('carousel', $content[0]['type'] ?? null);
-        $this->assertSame('stats-grid', $content[1]['type'] ?? null);
+        $this->assertSame('idcbis-about', $content[1]['type'] ?? null);
+        $this->assertNotContains('idcbis-anchor-nav', array_column($content, 'type'));
+        $this->assertSame([
+            'Información general',
+            'Integrantes',
+            'Proyectos',
+            'Publicaciones',
+            'Tesis',
+        ], [
+            $content[1]['title'] ?? null,
+            $content[2]['sectionTitle'] ?? null,
+            $content[3]['sectionTitle'] ?? null,
+            $content[4]['title'] ?? null,
+            $content[5]['title'] ?? null,
+        ]);
 
         $types = array_column($content, 'type');
-        $this->assertContains('idcbis-audiences', $types);
-        $this->assertContains('idcbis-service-detail', $types);
-        $this->assertContains('idcbis-card-grid', $types);
+        $this->assertContains('idcbis-about', $types);
         $this->assertContains('idcbis-team-grid', $types);
+        $this->assertContains('idcbis-expanding-cards', $types);
+        $this->assertContains('idcbis-card-grid', $types);
         $this->assertNotContains('idcbis-checklist', $types);
         $this->assertNotContains('process-timeline', $types);
-
-        $audiences = collect($content)->firstWhere('type', 'idcbis-audiences');
-        $urls = array_column($audiences['cards'] ?? [], 'url');
-        $this->assertSame(['#para-familias', '#servicios', '#investigacion'], $urls);
 
         $this->assertStringContainsString('98', $encoded);
         $this->assertStringContainsString('FACT-Netcord', $encoded);
@@ -65,6 +75,7 @@ class BancoPublicoSangreCordonUmbilicalPageTest extends TestCase
         $page = Page::where('slug', 'banco-publico-sangre-cordon-umbilical')->first();
         $this->assertNotNull($page);
         $this->assertSame('published', $page->status);
-        $this->assertSame('idcbis-audiences', $page->content[2]['type'] ?? null);
+        $this->assertSame('idcbis-about', $page->content[1]['type'] ?? null);
+        $this->assertNotContains('idcbis-anchor-nav', array_column($page->content, 'type'));
     }
 }

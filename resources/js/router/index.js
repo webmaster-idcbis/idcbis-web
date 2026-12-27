@@ -105,6 +105,11 @@ const routes = [
     component: () => import('../views/NewsArticle.vue')
   },
   {
+    path: '/servicios/banco-de-sangre',
+    name: 'PortafolioBancoSangre',
+    component: () => import('../views/PortafolioBancoSangre.vue'),
+  },
+  {
     path: '/:slug',
     name: 'Page',
     component: () => import('../views/Page.vue')

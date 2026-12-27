@@ -507,6 +507,34 @@ export const createElement = (type) => {
         ],
         items: [],
       }
+    case 'idcbis-research-ctei':
+      return {
+        ...baseElement,
+        fullBleed: true,
+        blockLabel: 'IDCBIS como actor CTeI',
+        title: 'IDCBIS como actor del Ecosistema CTeI',
+      }
+    case 'idcbis-research-gimttyc':
+      return {
+        ...baseElement,
+        fullBleed: true,
+        blockLabel: 'GIMTTyC',
+        title: 'Grupo de Investigación en Medicina Transfusional, Tisular y Celular (GIMTTyC)',
+      }
+    case 'idcbis-research-consultorias':
+      return {
+        ...baseElement,
+        fullBleed: true,
+        blockLabel: 'Consultorías',
+        title: '¿Necesitas asesoría especializada?',
+      }
+    case 'idcbis-research-alianzas':
+      return {
+        ...baseElement,
+        fullBleed: true,
+        blockLabel: 'Alianzas y transferencia tecnológica',
+        title: 'Alianzas y Cooperación Estratégica',
+      }
     case 'idcbis-donations-hub':
       return {
         ...baseElement,

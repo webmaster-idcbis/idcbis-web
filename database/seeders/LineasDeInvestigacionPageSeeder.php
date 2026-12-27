@@ -36,6 +36,18 @@ class LineasDeInvestigacionPageSeeder extends Seeder
                 'meta_description' => 'Línea de investigación clínica y asuntos regulatorios del IDCBIS para el avance de sus desarrollos hacia el uso en pacientes.',
                 'meta_keywords' => 'IDCBIS, investigación clínica, asuntos regulatorios',
             ],
+            'investigacion-ingenieria-tisular' => [
+                'title' => 'Ingeniería tisular | IDCBIS',
+            ],
+            'investigacion-inmunoterapia' => [
+                'title' => 'Inmunoterapias | IDCBIS',
+            ],
+            'investigacion-neurociencias' => [
+                'title' => 'Neurociencias | IDCBIS',
+            ],
+            'banco-publico-sangre-cordon-umbilical' => [
+                'title' => 'Banco de Sangre de Cordón Umbilical | IDCBIS',
+            ],
         ];
 
         foreach ($pages as $slug => $defaults) {

@@ -48,6 +48,10 @@ export const paletteCategories = [
     label: 'Bloques IDCBIS',
     items: [
       { type: 'idcbis-donations-hub', icon: '♥', iconClass: 'text-[#C4A140]', label: 'Portal de donaciones', description: 'Elige sangre o tejidos' },
+      { type: 'idcbis-research-ctei', icon: '◎', iconClass: 'text-[#005674]', label: 'Actor CTeI', description: 'Diagrama interactivo del ecosistema' },
+      { type: 'idcbis-research-gimttyc', icon: '🔬', iconClass: 'text-[#0B4F6C]', label: 'GIMTTyC', description: 'Ficha, ruta y cronograma del grupo' },
+      { type: 'idcbis-research-consultorias', icon: '✉', iconClass: 'text-[#008996]', label: 'Consultorías', description: 'Formulario de consultoría a la medida' },
+      { type: 'idcbis-research-alianzas', icon: '🌎', iconClass: 'text-[#C4A140]', label: 'Alianzas y transferencia', description: 'Mapa, catálogo y ruta de transferencia' },
       { type: 'idcbis-hero', icon: '★', iconClass: 'text-[#0B4F6C]', label: 'Hero donación', description: 'Título, botones e imagen' },
       { type: 'idcbis-hero-carousel', icon: '⇄', iconClass: 'text-[#2C8C99]', label: 'Hero carrusel', description: 'Hero en slides' },
       { type: 'idcbis-checklist', icon: '☑', iconClass: 'text-[#C4A140]', label: 'Requisitos', description: 'Lista con CTA de donación' },

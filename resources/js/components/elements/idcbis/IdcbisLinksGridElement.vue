@@ -1,5 +1,5 @@
 <template>
-  <section class="idcbis-links" :class="[element.className, { 'is-media': isMedia }]" :style="sectionStyles" @click.stop="$emit('click', element)">
+  <section :id="element.anchorId || undefined" class="idcbis-links" :class="[element.className, { 'is-media': isMedia }]" :style="sectionStyles" @click.stop="$emit('click', element)">
     <div class="idcbis-links__container">
       <div class="idcbis-links__header">
         <h2>
@@ -10,7 +10,7 @@
       </div>
       <div
         class="idcbis-links__grid"
-        :class="{ 'is-expand': isExpand, 'is-media': isMedia }"
+        :class="{ 'is-expand': isExpand, 'is-media': isMedia, 'is-media-seven': isMedia && links.length === 7 }"
         @mouseleave="closeCards"
         @focusout="onGridFocusOut"
       >
@@ -64,7 +64,7 @@
               </div>
             </div>
             <span v-if="isMedia && preview && link.url" class="link-card__cta">
-              Conocer la línea
+              {{ t('ui.knowLine') }}
               <span aria-hidden="true">→</span>
             </span>
           </div>
@@ -76,6 +76,7 @@
 
 <script setup>
 import { computed, ref } from 'vue'
+import { useI18n } from '../../../i18n'
 import { mergeElementStyles, resolveBackground } from '../../../composables/useElementStyles'
 import { CARD_WIDTHS, buildSrcSet } from '../../../utils/responsiveImages'
 import ContentIcon from '../ContentIcon.vue'
@@ -87,6 +88,7 @@ const props = defineProps({
 
 defineEmits(['click'])
 
+const { t } = useI18n()
 const links = computed(() => props.element.links || [])
 const isExpand = computed(() => props.element.layout === 'expand')
 const isMedia = computed(() => props.element.layout === 'media')
@@ -349,6 +351,18 @@ const cardStyles = computed(() => {
   align-items: stretch;
 }
 
+.idcbis-links__grid.is-media.is-media-seven {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.is-media-seven .link-card {
+  grid-column: span 3;
+}
+
+.is-media-seven .link-card:nth-child(5) {
+  grid-column: 2 / span 3;
+}
+
 .is-media .link-card {
   position: relative;
   isolation: isolate;
@@ -454,6 +468,24 @@ const cardStyles = computed(() => {
   color: #d9b85a;
 }
 
+@media (max-width: 1100px) {
+  .idcbis-links__grid.is-media.is-media-seven {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .is-media-seven .link-card,
+  .is-media-seven .link-card:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .is-media-seven .link-card:last-child {
+    grid-column: 1 / -1;
+    max-width: calc(50% - 0.45rem);
+    justify-self: center;
+    width: 100%;
+  }
+}
+
 @media (max-width: 900px) {
   .idcbis-links__grid.is-media {
     display: grid;
@@ -465,7 +497,18 @@ const cardStyles = computed(() => {
     padding-bottom: 0.4rem;
   }
 
-  .is-media .link-card {
+  .idcbis-links__grid.is-media.is-media-seven {
+    grid-template-columns: none;
+  }
+
+  .is-media .link-card,
+  .is-media-seven .link-card,
+  .is-media-seven .link-card:nth-child(5),
+  .is-media-seven .link-card:last-child {
+    grid-column: auto;
+    max-width: none;
+    width: auto;
+    justify-self: stretch;
     scroll-snap-align: start;
     min-height: 24rem;
   }

@@ -13,12 +13,13 @@ class LineasDeInvestigacionPageTest extends TestCase
     public function lineas_content_lists_the_seven_research_lines()
     {
         $content = require database_path('data/lineas-de-investigacion-content.php');
-        $grid = collect($content)->firstWhere('type', 'idcbis-services');
-        $labels = array_column($grid['cards'] ?? [], 'title');
+        $grid = collect($content)->firstWhere('type', 'idcbis-links');
+        $labels = array_column($grid['links'] ?? [], 'label');
 
         $this->assertSame('hero', $content[0]['type'] ?? null);
-        $this->assertSame('Nuestras', $grid['sectionTitle'] ?? null);
-        $this->assertSame('líneas', $grid['sectionHighlight'] ?? null);
+        $this->assertSame('media', $grid['layout'] ?? null);
+        $this->assertSame('Líneas de', $grid['sectionTitle'] ?? null);
+        $this->assertSame('investigación', $grid['sectionHighlight'] ?? null);
         $this->assertSame([
             'UIT',
             'Innovación biofarmacéutica',
@@ -28,7 +29,8 @@ class LineasDeInvestigacionPageTest extends TestCase
             'Innovación en tejidos humanos',
             'Investigación clínica y asuntos regulatorios',
         ], $labels);
-        $this->assertSame('/investigacion-ingenieria-tisular', $grid['cards'][0]['url'] ?? null);
+        $this->assertSame('/investigacion-ingenieria-tisular', $grid['links'][0]['url'] ?? null);
+        $this->assertNotEmpty($grid['links'][0]['image'] ?? null);
     }
 
     /** @test */
@@ -52,7 +54,46 @@ class LineasDeInvestigacionPageTest extends TestCase
         ]);
 
         $page = \App\Models\Page::where('slug', 'lineas-de-investigacion')->first();
-        $this->assertSame('idcbis-services', $page->content[1]['type'] ?? null);
-        $this->assertCount(7, $page->content[1]['cards'] ?? []);
+        $this->assertSame('idcbis-links', $page->content[1]['type'] ?? null);
+        $this->assertSame('media', $page->content[1]['layout'] ?? null);
+        $this->assertCount(7, $page->content[1]['links'] ?? []);
+    }
+
+    /** @test */
+    public function each_research_line_uses_the_same_section_order()
+    {
+        $files = [
+            'investigacion-ingenieria-tisular-content.php',
+            'innovacion-biofarmaceutica-content.php',
+            'investigacion-inmunoterapia-content.php',
+            'banco-publico-sangre-cordon-umbilical-content.php',
+            'investigacion-neurociencias-content.php',
+            'innovacion-en-tejidos-humanos-content.php',
+            'investigacion-clinica-asuntos-regulatorios-content.php',
+        ];
+
+        foreach ($files as $file) {
+            $content = require database_path('data/'.$file);
+            $this->assertSame('carousel', $content[0]['type'] ?? null, $file);
+            $this->assertNotContains('idcbis-anchor-nav', array_column($content, 'type'), $file);
+            $this->assertSame([
+                'Información general',
+                'Integrantes',
+                'Proyectos',
+                'Publicaciones',
+                'Tesis',
+            ], [
+                $content[1]['title'] ?? null,
+                $content[2]['sectionTitle'] ?? null,
+                $content[3]['sectionTitle'] ?? null,
+                $content[4]['title'] ?? null,
+                $content[5]['title'] ?? null,
+            ], $file);
+            $this->assertSame('informacion', $content[1]['anchorId'] ?? null, $file);
+            $this->assertSame('integrantes', $content[2]['anchorId'] ?? null, $file);
+            $this->assertSame('proyectos', $content[3]['anchorId'] ?? null, $file);
+            $this->assertSame('publicaciones', $content[4]['anchorId'] ?? null, $file);
+            $this->assertSame('tesis', $content[5]['anchorId'] ?? null, $file);
+        }
     }
 }

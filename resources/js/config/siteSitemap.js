@@ -21,8 +21,16 @@ export const SITE_SITEMAP = [
     icon: '/img/Iconos/compromiso social.svg',
     description: 'Bancos de sangre, tejidos, OmiMed y servicios institucionales',
     children: [
-      { title: 'Donaciones', slug: 'donaciones', icon: '/img/Iconos/compromiso social.svg' },
-      { title: 'Banco Distrital de Sangre', slug: 'banco-de-sangre', icon: '/img/Iconos/banco de sangre.svg' },
+      {
+        title: 'Donaciones',
+        slug: 'donaciones',
+        icon: '/img/Iconos/compromiso social.svg',
+        description: 'Donación de sangre y de tejidos',
+        children: [
+          { title: 'Banco de sangre', slug: 'banco-de-sangre', icon: '/img/Iconos/banco de sangre.svg' },
+        ],
+      },
+      { title: 'Banco Distrital de Sangre', slug: 'servicios/banco-de-sangre', icon: '/img/Iconos/banco de sangre.svg' },
       { title: 'Banco Distrital de Tejidos', slug: 'banco-distrital-de-tejidos', icon: '🧬' },
       { title: 'Terapias Avanzadas', slug: 'unidad-de-terapias-avanzadas', icon: '🔬' },
       { title: 'OmiMed', slug: 'omimed', icon: '🧬' },
@@ -37,7 +45,7 @@ export const SITE_SITEMAP = [
     description: 'Ciencia, innovación, formación y alianzas',
     children: [
       { title: 'IDCBIS como actor CTeI', slug: 'idcbis-como-actor-ctei' },
-      { title: 'GIMTTyC', slug: 'gimttyc' },
+      { title: 'Grupo de Investigación en Medicina Transfusional, Tisular y Celular (GIMTTyC)', slug: 'gimttyc' },
       {
         title: 'Líneas de investigación',
         slug: 'lineas-de-investigacion',
@@ -198,6 +206,7 @@ export const PUBLISHED_SITEMAP_SLUGS = new Set([
   // Servicios
   'donaciones',
   'banco-de-sangre',
+  'servicios/banco-de-sangre',
   'banco-distrital-de-tejidos',
   'darcelulas',
   'unidad-de-terapias-avanzadas',
